@@ -1,0 +1,586 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+  <title>PhishGuard | Home</title>
+
+  <link rel="icon" type="image/svg+xml"
+        href="assets/images/favicon.svg">
+
+  <link href="assets/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/css/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .feature-icon {
+      font-size: 38px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-buttons .btn {
+      min-width: 150px;
+    }
+
+    #courses .card-footer .btn {
+      display: block;
+      width: 100%;
+    }
+
+    .contact-note {
+      font-size: 13px;
+      color: #6c757d;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 576px) {
+      .hero-buttons {
+        flex-direction: column;
+      }
+
+      .hero-buttons .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+    <div class="container">
+
+      <a class="navbar-brand fw-bold" href="index.html">
+        <i class="bi bi-shield-lock-fill"></i>
+        PhishGuard
+      </a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#mainNav"
+        aria-controls="mainNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation">
+
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+
+          <li class="nav-item">
+            <a class="nav-link active" href="index.html">
+              Home
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#features">
+              Features
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#courses">
+              Security Tips
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#contact">
+              Contact
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link"
+               href="pages/dashboard.html">
+              Dashboard
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="btn btn-outline-primary btn-sm"
+               href="pages/login.html">
+              Login
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="btn btn-brand btn-sm"
+               href="pages/signup.html">
+              Sign Up
+            </a>
+          </li>
+
+        </ul>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <header class="hero">
+    <div class="container text-center text-lg-start">
+
+      <div class="row">
+        <div class="col-lg-7">
+
+          <h1 class="display-4 fw-bold">
+            Detect Phishing. Stay Safe Online.
+          </h1>
+
+          <p class="lead my-4">
+            PhishGuard helps users identify possible phishing
+            attempts by analyzing suspicious messages,
+            URLs, and sender information.
+          </p>
+
+          <div class="hero-buttons">
+
+            <a href="pages/dashboard.html"
+               class="btn btn-brand btn-lg">
+
+              <i class="bi bi-speedometer2 me-2"></i>
+              Open Dashboard
+            </a>
+
+            <a href="#features"
+               class="btn btn-outline-light btn-lg">
+              Explore Features
+            </a>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- FEATURES SECTION -->
+  <section id="features" class="py-5">
+    <div class="container py-4">
+
+      <div class="text-center mb-5">
+
+        <h2 class="fw-bold">
+          PhishGuard Security Features
+        </h2>
+
+        <p class="text-muted">
+          Explore our three security tools designed
+          to help identify possible phishing threats.
+        </p>
+
+      </div>
+
+      <div class="row g-4">
+
+        <!-- MESSAGE SCANNER -->
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm card-hover text-center p-4">
+
+            <span class="feature-icon mx-auto mb-3">
+              <i class="bi bi-chat-left-text-fill"></i>
+            </span>
+
+            <h5>Message Scanner</h5>
+
+            <p class="text-muted">
+              Analyze suspicious messages and identify
+              possible phishing warning signs.
+            </p>
+
+            <a href="pages/message-scanner.html"
+               class="btn btn-brand mt-auto">
+              Scan Message
+            </a>
+
+          </div>
+        </div>
+
+        <!-- URL SCANNER -->
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm card-hover text-center p-4">
+
+            <span class="feature-icon mx-auto mb-3">
+              <i class="bi bi-link-45deg"></i>
+            </span>
+
+            <h5>URL Scanner</h5>
+
+            <p class="text-muted">
+              Check suspicious website links and
+              identify possible phishing indicators.
+            </p>
+
+            <a href="pages/url-scanner.html"
+               class="btn btn-brand mt-auto">
+              Scan URL
+            </a>
+
+          </div>
+        </div>
+
+        <!-- SENDER ANALYSIS -->
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm card-hover text-center p-4">
+
+            <span class="feature-icon mx-auto mb-3">
+              <i class="bi bi-person-check-fill"></i>
+            </span>
+
+            <h5>Sender Analysis</h5>
+
+            <p class="text-muted">
+              Analyze sender names and email addresses
+              to identify possible phishing warning signs.
+            </p>
+
+            <a href="pages/sender-analysis.html"
+               class="btn btn-brand mt-auto">
+              Analyze Sender
+            </a>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section class="py-5 bg-white">
+    <div class="container py-4">
+
+      <div class="row align-items-center g-5">
+
+        <div class="col-lg-6">
+
+          <img
+            src="assets/images/cyber-background.webp"
+            class="img-fluid rounded-4 shadow"
+            alt="Digital cybersecurity background">
+
+        </div>
+
+        <div class="col-lg-6">
+
+          <h2 class="fw-bold">
+            How PhishGuard Helps You Stay Safe
+          </h2>
+
+          <p class="text-muted">
+            PhishGuard helps users recognize possible
+            phishing attempts by checking suspicious
+            messages, website links, and sender information.
+            It highlights warning signs to help users
+            become more aware of online threats.
+          </p>
+
+          <ul class="list-unstyled">
+
+            <li class="mb-2">
+              <i class="bi bi-check-circle-fill text-success me-2"></i>
+              Identify suspicious messages
+            </li>
+
+            <li class="mb-2">
+              <i class="bi bi-check-circle-fill text-success me-2"></i>
+              Check potentially unsafe website links
+            </li>
+
+            <li class="mb-2">
+              <i class="bi bi-check-circle-fill text-success me-2"></i>
+              Recognize suspicious sender information
+            </li>
+
+          </ul>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PHISHING AWARENESS -->
+  <section id="courses" class="py-5">
+    <div class="container py-4">
+
+      <div class="text-center mb-5">
+        <h2 class="fw-bold">
+          Phishing Awareness Tips
+        </h2>
+      </div>
+
+      <div class="row g-4">
+
+        <!-- MESSAGE SAFETY -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 border-0 shadow-sm card-hover">
+
+            <img
+              src="assets/images/phishing-email.jpg"
+              class="card-img-top"
+              alt="Phishing email warning">
+
+            <div class="card-body">
+
+              <span class="badge bg-brand mb-2">
+                Message Safety
+              </span>
+
+              <h5 class="card-title">
+                Recognize Phishing Messages
+              </h5>
+
+              <p class="card-text text-muted">
+                Be careful of messages that create urgency,
+                ask for passwords, or offer unexpected rewards.
+              </p>
+
+            </div>
+
+            <div class="card-footer bg-white border-0 pb-3">
+
+              <a href="pages/message-scanner.html"
+                 class="btn btn-outline-primary btn-sm">
+                Scan Message
+              </a>
+
+            </div>
+
+          </div>
+        </div>
+
+        <!-- LINK SAFETY -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 border-0 shadow-sm card-hover">
+
+            <img
+              src="assets/images/url-security.webp"
+              class="card-img-top"
+              alt="Suspicious URL and cybersecurity warning">
+
+            <div class="card-body">
+
+              <span class="badge bg-brand mb-2">
+                Link Safety
+              </span>
+
+              <h5 class="card-title">
+                Check Suspicious Links
+              </h5>
+
+              <p class="card-text text-muted">
+                Always check website links before clicking.
+                Watch out for unusual domains,
+                misspellings, and suspicious URLs.
+              </p>
+
+            </div>
+
+            <div class="card-footer bg-white border-0 pb-3">
+
+              <a href="pages/url-scanner.html"
+                 class="btn btn-outline-primary btn-sm">
+                Scan URL
+              </a>
+
+            </div>
+
+          </div>
+        </div>
+
+        <!-- EMAIL SAFETY -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 border-0 shadow-sm card-hover">
+
+            <img
+              src="assets/images/phishing-email.webp"
+              class="card-img-top"
+              alt="Digital email security">
+
+            <div class="card-body">
+
+              <span class="badge bg-brand mb-2">
+                Email Safety
+              </span>
+
+              <h5 class="card-title">
+                Verify Sender Information
+              </h5>
+
+              <p class="card-text text-muted">
+                Check the sender's email address and domain.
+                Be cautious of unfamiliar senders claiming
+                to represent trusted organizations.
+              </p>
+
+            </div>
+
+            <div class="card-footer bg-white border-0 pb-3">
+
+              <a href="pages/sender-analysis.html"
+                 class="btn btn-outline-primary btn-sm">
+                Analyze Sender
+              </a>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="py-5 bg-white">
+    <div class="container py-4">
+
+      <div class="row justify-content-center">
+        <div class="col-lg-6">
+
+          <h2 class="fw-bold text-center mb-4">
+            Contact Us
+          </h2>
+
+          <form id="contactForm">
+
+            <!-- NAME -->
+            <div class="mb-3">
+
+              <label class="form-label" for="cname">
+                Name
+              </label>
+
+              <input
+                type="text"
+                id="cname"
+                class="form-control"
+                placeholder="Your name"
+                maxlength="100"
+                required>
+
+            </div>
+
+            <!-- EMAIL -->
+            <div class="mb-3">
+
+              <label class="form-label" for="cemail">
+                Email
+              </label>
+
+              <input
+                type="email"
+                id="cemail"
+                class="form-control"
+                placeholder="name@example.com"
+                maxlength="254"
+                required>
+
+            </div>
+
+            <!-- MESSAGE -->
+            <div class="mb-3">
+
+              <label class="form-label" for="cmsg">
+                Message
+              </label>
+
+              <textarea
+                id="cmsg"
+                class="form-control"
+                rows="4"
+                maxlength="2000"
+                placeholder="Write your message..."
+                required></textarea>
+
+            </div>
+
+            <!-- SEND BUTTON -->
+            <button
+              type="submit"
+              class="btn btn-brand w-100"
+              id="contactButton">
+
+              <i class="bi bi-send me-2"></i>
+              Send Message
+
+            </button>
+
+            <p class="contact-note">
+              Please log in before sending a message.
+              Your message will be saved securely
+              in our contact database.
+            </p>
+
+          </form>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-dark text-light py-4">
+
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+
+      <span>
+        &copy; 2026 PhishGuard. For learning purposes.
+      </span>
+
+      <div class="d-flex gap-3 fs-5">
+
+        <a href="#features"
+           class="text-light"
+           aria-label="View security features">
+          <i class="bi bi-shield-check"></i>
+        </a>
+
+        <a href="#courses"
+           class="text-light"
+           aria-label="View awareness tips">
+          <i class="bi bi-lightbulb"></i>
+        </a>
+
+        <a href="#contact"
+           class="text-light"
+           aria-label="View contact section">
+          <i class="bi bi-envelope"></i>
+        </a>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+  <!-- BOOTSTRAP -->
+  <script src="assets/js/bootstrap.bundle.min.js"></script>
+
+  <!-- FIREBASE CONTACT FORM -->
+  <script type="module" src="assets/js/contact.js"></script>
+
+</body>
+</html>

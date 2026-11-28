@@ -1,0 +1,293 @@
+
+/* =====================================
+   PHISHGUARD - CYBERSECURITY THEME
+   ===================================== */
+
+:root {
+  --brand: #0891b2;
+  --brand-dark: #0e7490;
+  --navy: #0b1120;
+  --navy-light: #172337;
+  --cyan: #55e5f5;
+  --text-light: #dce8f7;
+}
+
+/* General */
+body {
+  background: #0b1120;
+  color: var(--text-light);
+  min-height: 100vh;
+}
+
+.btn-brand {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #ffffff;
+}
+
+.btn-brand:hover {
+  background: var(--brand-dark);
+  border-color: var(--brand-dark);
+  color: #ffffff;
+}
+
+.text-brand {
+  color: var(--cyan);
+}
+
+.bg-brand {
+  background: var(--brand) !important;
+}
+
+/* Navbar */
+.navbar {
+  background: #10243a !important;
+}
+
+.navbar-brand {
+  color: var(--cyan) !important;
+}
+
+.navbar-brand i {
+  color: var(--cyan);
+}
+
+.navbar .nav-link {
+  color: #e2efff !important;
+  font-size: 14px;
+}
+
+.navbar .nav-link:hover {
+  color: var(--cyan) !important;
+}
+
+.navbar .container {
+  gap: 12px;
+}
+
+/* Hero */
+.hero {
+  min-height: 80vh;
+  background:
+    linear-gradient(
+      rgba(5, 15, 30, 0.75),
+      rgba(5, 15, 30, 0.85)
+    ),
+    url("../images/cybersecurity.jpg") center/cover no-repeat;
+
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+}
+
+.hero h1 {
+  color: #ffffff;
+}
+
+.hero .btn {
+  margin: 5px 8px 5px 0;
+  white-space: nowrap;
+}
+
+/* Features and Awareness Sections */
+#features,
+#courses {
+  background: #0b1120;
+}
+
+#features h2,
+#courses h2 {
+  color: var(--cyan) !important;
+}
+
+#features > .container > .text-center p {
+  color: #b8cce3 !important;
+}
+
+/* Cards */
+.card {
+  background: var(--navy-light);
+  color: var(--text-light);
+  border-radius: 16px;
+  border: 1px solid #29394f !important;
+}
+
+.card h5,
+.card .card-title {
+  color: var(--cyan);
+}
+
+.card .text-muted {
+  color: #b8cce3 !important;
+}
+
+.card-hover {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+}
+
+.card-img-top {
+  height: 200px;
+  object-fit: cover;
+}
+
+/* Feature Cards */
+#features .card {
+  padding: 28px !important;
+  text-align: center;
+}
+
+.feature-icon {
+  width: 56px;
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(85, 229, 245, 0.12);
+  color: var(--cyan);
+  font-size: 1.5rem;
+}
+
+/* Awareness Card Buttons */
+#courses .card > a.btn,
+#courses .card-footer .btn {
+  display: block;
+  width: 100%;
+}
+
+#courses .card > a.btn {
+  margin-top: auto;
+}
+
+#courses .card-footer {
+  background: var(--navy-light) !important;
+  border: none;
+}
+
+/* Scanner Forms */
+.form-control {
+  background: #0f172a;
+  color: #ffffff;
+  border: 1px solid #34445e;
+}
+
+.form-control:focus {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 0.2rem rgba(85, 229, 245, 0.15);
+}
+
+.form-control::placeholder {
+  color: #94a3b8;
+}
+
+/* Auth Pages */
+.auth-wrapper {
+  min-height: 100vh;
+}
+
+.auth-image {
+  background-size: cover;
+  background-position: center;
+  min-height: 250px;
+}
+
+.auth-image.login {
+  background-image:
+    linear-gradient(rgba(5,15,30,.6), rgba(5,15,30,.6)),
+    url("../images/login.jpg");
+}
+
+.auth-image.signup {
+  background-image:
+    linear-gradient(rgba(5,15,30,.6), rgba(5,15,30,.6)),
+    url("../images/signup.jpg");
+}
+
+/* Dashboard */
+.sidebar {
+  min-height: 100vh;
+  background: #10243a;
+}
+
+.sidebar .nav-link {
+  color: #b8cce3;
+  border-radius: 0.5rem;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+  background: rgba(85, 229, 245, 0.12);
+  color: #ffffff;
+}
+
+.stat-card i {
+  font-size: 2rem;
+}
+
+/* Footer */
+footer {
+  background: #07101e !important;
+}
+
+footer a {
+  text-decoration: none;
+}
+
+/* Responsive Layout */
+@media (max-width: 768px) {
+  .hero {
+    min-height: 65vh;
+    text-align: center;
+  }
+
+  .hero .btn {
+    margin: 5px;
+  }
+
+  .navbar .nav-link {
+    padding: 8px 0;
+  }
+}
+/* FIX WHITE SECTIONS - READABLE TEXT */
+
+/* About and Contact sections */
+section.bg-white {
+  background: #ffffff !important;
+  color: #172b4d !important;
+}
+
+/* Headings */
+section.bg-white h2 {
+  color: #142b4c !important;
+}
+
+/* Paragraphs and checklist */
+section.bg-white p,
+section.bg-white li,
+section.bg-white label,
+section.bg-white .form-label {
+  color: #334155 !important;
+}
+
+/* Contact form */
+#contact .form-control {
+  background: #ffffff;
+  color: #172b4d;
+  border: 1px solid #94a3b8;
+}
+
+#contact .form-control::placeholder {
+  color: #64748b;
+}
+
+/* Keep About image and text aligned */
+section.bg-white .row.align-items-center {
+  align-items: center !important;
+}

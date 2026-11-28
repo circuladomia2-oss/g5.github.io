@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>PhishGuard | Message Scanner</title>
+
+  <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/css/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+
+  <style>
+    html {
+      visibility: hidden;
+    }
+
+    .scanner-page {
+      min-height: 100vh;
+      background: #0b1120;
+      color: #dce8f7;
+    }
+
+    .scanner-header {
+      background: linear-gradient(120deg, #10243a, #07547b);
+      padding: 50px 15px;
+      text-align: center;
+    }
+
+    .scanner-header h1 {
+      color: #55e5f5;
+      font-weight: 700;
+    }
+
+    .scanner-card {
+      max-width: 700px;
+      margin: 0 auto;
+      background: #172337;
+      border: 1px solid #29394f;
+      border-radius: 16px;
+      color: #dce8f7;
+    }
+
+    .scanner-card h2 {
+      color: #55e5f5;
+    }
+
+    .scanner-card .form-label {
+      color: #dce8f7;
+    }
+
+    .scanner-card .text-muted {
+      color: #b8cce3 !important;
+    }
+
+    .scanner-card textarea {
+      background: #0f172a;
+      color: white;
+      border-color: #34445e;
+    }
+
+    .scanner-card textarea:focus {
+      background: #0f172a;
+      color: white;
+    }
+
+    .scanner-card textarea::placeholder {
+      color: #94a3b8;
+    }
+
+    .scanner-footer {
+      color: #94a3b8;
+      text-align: center;
+      padding: 30px 15px;
+    }
+
+    .dashboard-link {
+      color: #55e5f5 !important;
+      font-weight: 600;
+    }
+
+/* PHISHGUARD MESSAGE SCANNER - READABILITY FIX */
+
+/* Main page */
+.scanner-page {
+  background-color: #0b1120;
+  color: #e3f2fc;
+}
+
+/* Navigation */
+.scanner-page .navbar {
+  background-color: #10243b;
+}
+
+.scanner-page .navbar-brand {
+  color: #38d9f5;
+}
+
+.scanner-page .navbar-brand:hover {
+  color: #ffffff;
+}
+
+.scanner-page .navbar .nav-link {
+  color: #dce8f7;
+}
+
+.scanner-page .navbar .nav-link.active,
+.scanner-page .navbar .nav-link:hover {
+  color: #ffffff;
+}
+
+.scanner-page .navbar .dashboard-link {
+  color: #55e5f5 !important;
+}
+
+/* Header */
+.scanner-page .scanner-header h1 {
+  color: #55e5f5;
+}
+
+.scanner-page .scanner-header p {
+  color: #ffffff;
+}
+
+/* Scanner card */
+.scanner-page .scanner-card {
+  background-color: #172337;
+  color: #e3f2fc;
+  border-color: #465a78;
+}
+
+.scanner-page .scanner-card h2 {
+  color: #55e5f5;
+}
+
+.scanner-page .scanner-card .text-muted {
+  color: #d0deee !important;
+}
+
+.scanner-page .scanner-card .form-label {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* Message input */
+.scanner-page .scanner-card textarea.form-control {
+  background-color: #0f172a;
+  color: #ffffff;
+  border: 1px solid #465a78;
+}
+
+.scanner-page .scanner-card textarea.form-control::placeholder {
+  color: #b8c8dc;
+  opacity: 1;
+}
+
+.scanner-page .scanner-card textarea.form-control:focus {
+  background-color: #0f172a;
+  color: #ffffff;
+  border-color: #38d9f5;
+  box-shadow: 0 0 0 3px rgba(56, 217, 245, 0.15);
+}
+
+/* Analyze button */
+.scanner-page .scanner-card .btn-brand {
+  background-color: #0899b8;
+  color: #ffffff;
+  border: none;
+  font-weight: 700;
+}
+
+.scanner-page .scanner-card .btn-brand:hover {
+  background-color: #20c9e8;
+  color: #06152c;
+}
+
+/* Back to Dashboard button */
+.scanner-page .scanner-card .btn-outline-info {
+  color: #55e5f5;
+  border-color: #55e5f5;
+}
+
+.scanner-page .scanner-card .btn-outline-info:hover {
+  background-color: #55e5f5;
+  color: #06152c;
+}
+
+/* Result alerts */
+.scanner-page .scanner-card .alert-danger {
+  background-color: #fce8ec;
+  color: #7d1529;
+  border-color: #eaa7b3;
+}
+
+.scanner-page .scanner-card .alert-success {
+  background-color: #e3f5eb;
+  color: #14532d;
+  border-color: #9bd3b0;
+}
+
+.scanner-page .scanner-card .alert-warning {
+  background-color: #fff3d6;
+  color: #754c00;
+  border-color: #f0d18a;
+}
+
+/* Footer */
+.scanner-page .scanner-footer {
+  color: #cbd5e1;
+}
+
+  </style>
+</head>
+
+<body class="scanner-page">
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+
+      <a class="navbar-brand fw-bold" href="dashboard.html">
+        <i class="bi bi-shield-lock-fill"></i> PhishGuard
+      </a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#scannerNav"
+        aria-controls="scannerNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="scannerNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+
+          <li class="nav-item">
+            <a class="nav-link dashboard-link" href="dashboard.html">
+              <i class="bi bi-speedometer2 me-1"></i>
+              Dashboard
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link active"
+               aria-current="page"
+               href="message-scanner.html">
+              Message Scanner
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="url-scanner.html">
+              URL Scanner
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="sender-analysis.html">
+              Sender Analysis
+            </a>
+          </li>
+
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="scanner-header">
+    <h1>
+      <i class="bi bi-shield-lock-fill"></i>
+      PhishGuard
+    </h1>
+
+    <p class="mb-0">
+      Message Phishing Detection
+    </p>
+  </header>
+
+  <!-- Message Scanner -->
+  <main class="container py-5">
+    <div class="card scanner-card shadow-lg">
+      <div class="card-body p-4">
+
+        <h2 class="h3">Check a Suspicious Message</h2>
+
+        <p class="text-muted">
+          Paste a message below to check for possible phishing indicators.
+        </p>
+
+        <label for="message" class="form-label">
+          Enter your message:
+        </label>
+
+        <textarea
+          id="message"
+          class="form-control"
+          rows="6"
+          placeholder="Paste a suspicious message here..."
+        ></textarea>
+
+        <button
+          type="button"
+          class="btn btn-brand w-100 mt-3"
+          onclick="scanMessage()">
+          <i class="bi bi-search"></i>
+          Analyze Message
+        </button>
+
+        <div id="result" class="mt-4" aria-live="polite"></div>
+
+        <div class="text-center mt-4">
+          <a href="dashboard.html" class="btn btn-outline-info">
+            <i class="bi bi-arrow-left"></i>
+            Back to Dashboard
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="scanner-footer">
+    PhishGuard | Educational Prototype
+  </footer>
+
+  <script src="../assets/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Existing rule-based scanner -->
+  <script>
+    function scanMessage() {
+      const message = document.getElementById("message").value.trim();
+      const result = document.getElementById("result");
+
+      if (!message) {
+        result.innerHTML =
+          '<div class="alert alert-warning">Please enter a message first.</div>';
+        return;
+      }
+
+      const patterns = [
+        {
+          regex: /\b(urgent|immediately|act now|right now)\b/i,
+          reason: "Urgent language"
+        },
+        {
+          regex: /\b(suspended|blocked|terminated)\b/i,
+          reason: "Threatening language"
+        },
+        {
+          regex: /\b(password|otp|pin|verification code)\b/i,
+          reason: "Request involving sensitive information"
+        },
+        {
+          regex: /\b(won|prize|reward|free money)\b/i,
+          reason: "Unexpected reward or prize"
+        },
+        {
+          regex: /\b(click here|verify your account|confirm your identity)\b/i,
+          reason: "Suspicious action request"
+        }
+      ];
+
+      const detected = patterns
+        .filter(item => item.regex.test(message))
+        .map(item => item.reason);
+
+      if (detected.length > 0) {
+        result.innerHTML =
+          '<div class="alert alert-danger">' +
+          '<strong>Warning: Possible phishing signs detected!</strong>' +
+          '<ul class="mb-0 mt-2">' +
+          detected.map(reason => '<li>' + reason + '</li>').join('') +
+          '</ul>' +
+          '<small>This is a rule-based warning, not a confirmed phishing verdict.</small>' +
+          '</div>';
+      } else {
+        result.innerHTML =
+          '<div class="alert alert-success">' +
+          '<strong>No matching warning signs found.</strong>' +
+          '<p class="mb-0">This does not guarantee the message is safe.</p>' +
+          '</div>';
+      }
+    }
+  </script>
+
+  <!-- Firebase authentication check -->
+  <script type="module">
+    import {
+      auth,
+      onAuthStateChanged
+    } from "../assets/js/firebase-auth.js";
+
+    onAuthStateChanged(auth, (user) => {
+      if (!user) {
+        window.location.replace("login.html");
+        return;
+      }
+
+      document.documentElement.style.visibility = "visible";
+    });
+  </script>
+
+</body>
+</html>

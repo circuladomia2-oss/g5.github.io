@@ -1,0 +1,372 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhishGuard | Login</title>
+
+  <link rel="icon" href="../assets/images/favicon.svg">
+  <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/css/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0b1120;
+      color: #f1f5ff;
+      font-family: Arial, sans-serif;
+    }
+
+    .auth-wrapper {
+      min-height: 100vh;
+    }
+
+    /* LEFT PANEL */
+    .auth-image {
+      min-height: 100vh;
+      background: linear-gradient(
+        135deg,
+        #06152c,
+        #0b3152,
+        #086b83
+      );
+      padding: 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .shield {
+      font-size: 70px;
+      color: #38d9f5;
+    }
+
+    .auth-image h2 {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .auth-image p {
+      color: #e3f2fc;
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    /* RIGHT PANEL */
+    .login-form {
+      width: 100%;
+      max-width: 420px;
+      padding: 25px;
+      color: #f1f5ff;
+    }
+
+    .login-form .brand {
+      color: #38d9f5;
+      font-size: 26px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .login-form .brand:hover {
+      color: #ffffff;
+    }
+
+    .login-form h3 {
+      color: #ffffff;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .login-form .subtitle {
+      color: #d8e5f3;
+      line-height: 1.6;
+    }
+
+    /* FORM LABELS */
+    .login-form .form-label {
+      color: #ffffff;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    /* INPUT FIELDS */
+    .login-form .form-control {
+      background-color: #101a30;
+      border: 1px solid #465a78;
+      color: #ffffff;
+      padding: 12px;
+    }
+
+    .login-form .form-control::placeholder {
+      color: #b8c8dc;
+      opacity: 1;
+    }
+
+    .login-form .form-control:focus {
+      background-color: #101a30;
+      color: #ffffff;
+      border-color: #38d9f5;
+      box-shadow: 0 0 0 3px rgba(56, 217, 245, 0.15);
+    }
+
+    .login-form .input-group-text {
+      background-color: #17243b;
+      border: 1px solid #465a78;
+      color: #e3f2fc;
+    }
+
+    /* REMEMBER ME */
+    .login-form .form-check-input {
+      background-color: #ffffff;
+      border: 1px solid #8296b3;
+    }
+
+    .login-form .form-check-input:checked {
+      background-color: #20c9e8;
+      border-color: #20c9e8;
+    }
+
+    .login-form .form-check-label {
+      color: #e3f2fc;
+    }
+
+    /* LINKS */
+    .login-form .small-link {
+      color: #38d9f5;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .login-form .small-link:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    /* LOGIN BUTTON */
+    .login-form .btn-login {
+      background-color: #0899b8;
+      color: #ffffff;
+      border: none;
+      border-radius: 7px;
+      padding: 13px;
+      width: 100%;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .login-form .btn-login:hover {
+      background-color: #20c9e8;
+      color: #06152c;
+    }
+
+    .login-form .btn-login:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    /* KEYBOARD ACCESSIBILITY */
+    .login-form a:focus-visible,
+    .login-form button:focus-visible {
+      outline: 3px solid #38d9f5;
+      outline-offset: 3px;
+    }
+
+    /* MOBILE RESPONSIVE */
+    @media (max-width: 991px) {
+      .auth-image {
+        min-height: 220px;
+        padding: 30px;
+      }
+
+      .shield {
+        font-size: 45px;
+      }
+
+      .login-form {
+        padding: 20px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .auth-image {
+        min-height: 180px;
+        padding: 25px;
+      }
+
+      .login-form h3 {
+        font-size: 24px;
+      }
+
+      .login-form .brand {
+        font-size: 24px;
+      }
+    }
+    /* FINAL LOGIN BACKGROUND FIX */
+
+html,
+body {
+    background-color: #0b1120 !important;
+    color: #f1f5ff !important;
+    font-family: Arial, sans-serif !important;
+}
+
+.auth-wrapper {
+    background-color: #0b1120 !important;
+    min-height: 100vh;
+}
+
+.auth-right {
+    background-color: #0b1120 !important;
+    color: #ffffff !important;
+}
+
+.login-form {
+    background-color: transparent !important;
+}
+
+.login-form h3,
+.login-form .form-label,
+.login-form .form-check-label {
+    color: #ffffff !important;
+}
+
+.login-form .subtitle {
+    color: #d8e5f3 !important;
+}
+
+.login-form .brand,
+.login-form .small-link {
+    color: #38d9f5 !important;
+}
+  </style>
+</head>
+
+<body>
+
+  <div class="container-fluid">
+    <div class="row auth-wrapper">
+
+      <!-- LEFT PANEL -->
+      <div class="col-lg-6 auth-image">
+
+        <div class="shield">
+          <i class="bi bi-shield-lock-fill"></i>
+        </div>
+
+        <div>
+          <h2>Welcome Back!</h2>
+          <p>
+            Continue your journey toward safer browsing
+            with PhishGuard.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- RIGHT PANEL -->
+<div class="col-lg-6 auth-right d-flex align-items-center justify-content-center py-5">
+        <div class="login-form">
+
+          <a href="welcome.html" class="brand">
+            <i class="bi bi-shield-lock-fill"></i>
+            PhishGuard
+          </a>
+
+          <h3 class="mt-4">Login to Your Account</h3>
+
+          <p class="subtitle mb-4">
+            Enter your registered email and password.
+          </p>
+
+          <form id="loginForm">
+
+            <div class="mb-3">
+              <label for="email" class="form-label">
+                Email Address
+              </label>
+
+              <div class="input-group">
+                <span class="input-group-text">
+                  <i class="bi bi-envelope"></i>
+                </span>
+
+                <input
+                  type="email"
+                  id="email"
+                  class="form-control"
+                  placeholder="name@example.com"
+                  autocomplete="email"
+                  required>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="password" class="form-label">
+                Password
+              </label>
+
+              <div class="input-group">
+                <span class="input-group-text">
+                  <i class="bi bi-lock"></i>
+                </span>
+
+                <input
+                  type="password"
+                  id="password"
+                  class="form-control"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                  required>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <div class="form-check">
+                <input
+                  type="checkbox"
+                  id="remember"
+                  class="form-check-input">
+
+                <label for="remember" class="form-check-label">
+                  Remember me
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-login">
+              Login
+            </button>
+
+          </form>
+
+          <p class="subtitle text-center mt-4">
+            Don't have an account?
+            <a href="signup.html" class="small-link">
+              Sign Up
+            </a>
+          </p>
+
+          <p class="text-center mt-3">
+            <a href="welcome.html" class="small-link">
+              Back to Welcome Page
+            </a>
+          </p>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FIREBASE LOGIN SCRIPT - PRESERVED -->
+  <script type="module" src="../assets/js/login.js"></script>
+
+</body>
+</html>

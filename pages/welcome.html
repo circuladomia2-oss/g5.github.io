@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome | PhishGuard</title>
+
+  <link rel="icon" href="../assets/images/favicon.svg">
+  <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/css/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #06152c, #0b3152, #086b83);
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .welcome-container {
+      max-width: 750px;
+      width: 100%;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .shield-icon {
+      font-size: 75px;
+      color: #38d9f5;
+      margin-bottom: 20px;
+    }
+
+    .welcome-container h1 {
+      font-size: clamp(36px, 6vw, 58px);
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    .welcome-container h1 .highlight {
+      color: #38d9f5;
+    }
+
+    .welcome-container .description {
+      font-size: 18px;
+      color: #e3f2fc;
+      line-height: 1.8;
+      margin: 25px 0 35px;
+    }
+
+    .btn-start {
+      background: #20c9e8;
+      color: #062039;
+      padding: 14px 45px;
+      border-radius: 30px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+      transition: 0.3s;
+    }
+
+    .btn-start:hover,
+    .btn-start:focus {
+      background: #ffffff;
+      color: #062039;
+      transform: translateY(-3px);
+    }
+
+    .footer-text {
+      margin-top: 60px;
+      color: #c4e0ee;
+      font-size: 13px;
+    }
+
+    @media (max-width: 576px) {
+      .welcome-container {
+        padding: 30px 20px;
+      }
+
+      .shield-icon {
+        font-size: 65px;
+      }
+
+      .welcome-container h1 {
+        font-size: clamp(32px, 8vw, 42px);
+      }
+
+      .welcome-container .description {
+        font-size: 16px;
+        line-height: 1.7;
+      }
+
+      .footer-text {
+        margin-top: 45px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="welcome-container">
+
+    <div class="shield-icon">
+      <i class="bi bi-shield-lock-fill"></i>
+    </div>
+
+    <h1>
+      Welcome to <span class="highlight">PhishGuard</span>
+    </h1>
+
+    <p class="description">
+      Your first step toward safer online browsing.
+      Identify possible phishing threats through suspicious
+      messages, website links, and sender information.
+    </p>
+
+    <a href="login.html" class="btn-start">
+      Get Started
+      <i class="bi bi-arrow-right ms-2"></i>
+    </a>
+
+    <p class="footer-text">
+      &copy; 2026 PhishGuard | Stay Alert. Stay Protected.
+    </p>
+
+  </main>
+
+</body>
+</html>

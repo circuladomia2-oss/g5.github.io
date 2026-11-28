@@ -1,0 +1,427 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhishGuard | Sign Up</title>
+
+  <link rel="icon" href="../assets/images/favicon.svg">
+  <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/css/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0b1120;
+      color: #f1f5ff;
+      font-family: Arial, sans-serif;
+    }
+
+    .auth-wrapper {
+      min-height: 100vh;
+    }
+
+    .auth-image {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #06152c, #0b3152, #086b83);
+      padding: 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .shield {
+      font-size: 70px;
+      color: #38d9f5;
+    }
+
+    .auth-image h2 {
+      color: white;
+      font-weight: bold;
+    }
+
+    .auth-image p {
+      color: #d2e4f1;
+      font-size: 17px;
+    }
+
+    .signup-form {
+      width: 100%;
+      max-width: 440px;
+      padding: 25px;
+    }
+
+    .brand {
+      color: #38d9f5;
+      font-size: 26px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      color: white;
+    }
+
+    h3 {
+      color: white;
+      font-weight: bold;
+    }
+
+    .subtitle {
+      color: #cbd5e1;
+    }
+
+    .form-label {
+      color: #f1f5ff;
+    }
+
+    .form-control {
+      background: #101a30;
+      border: 1px solid #34445f;
+      color: white;
+      padding: 12px;
+    }
+
+    .form-control::placeholder {
+      color: #a5b4cf;
+      opacity: 1;
+    }
+
+    .form-control:focus {
+      background: #101a30;
+      color: white;
+      border-color: #38d9f5;
+      box-shadow: 0 0 0 3px rgba(56, 217, 245, 0.15);
+    }
+
+    .input-group-text {
+      background: #17243b;
+      border: 1px solid #34445f;
+      color: #cbd5e1;
+    }
+
+    .form-check-label {
+      color: #cbd5e1;
+    }
+
+    .small-link {
+      color: #38d9f5;
+      text-decoration: none;
+    }
+
+    .btn-signup {
+      background: #0899b8;
+      color: white;
+      border: none;
+      border-radius: 7px;
+      padding: 13px;
+      width: 100%;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-signup:hover {
+      background: #20c9e8;
+      color: #06152c;
+    }
+
+    .btn-signup:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    @media (max-width: 991px) {
+      .auth-image {
+        min-height: 220px;
+        padding: 30px;
+      }
+
+      .shield {
+        font-size: 45px;
+      }
+    }
+
+/* PHISHGUARD SIGN UP - COLOR FIX */
+
+/* Left panel headings and description */
+.auth-image h2 {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.auth-image p {
+  color: #e3f2fc;
+  line-height: 1.7;
+}
+
+/* Sign Up form */
+.signup-form {
+  color: #f1f5ff;
+}
+
+/* Brand name */
+.signup-form .brand {
+  color: #38d9f5;
+  font-weight: 700;
+}
+
+.signup-form .brand:hover {
+  color: #ffffff;
+}
+
+/* Main heading */
+.signup-form h3 {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Descriptions */
+.signup-form .subtitle {
+  color: #d8e5f3;
+  line-height: 1.6;
+}
+
+/* Full Name, Email, Password labels */
+.signup-form .form-label {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* Input fields */
+.signup-form .form-control {
+  background-color: #101a30;
+  border: 1px solid #465a78;
+  color: #ffffff;
+  padding: 12px;
+}
+
+.signup-form .form-control::placeholder {
+  color: #b8c8dc;
+  opacity: 1;
+}
+
+.signup-form .form-control:focus {
+  background-color: #101a30;
+  color: #ffffff;
+  border-color: #38d9f5;
+  box-shadow: 0 0 0 3px rgba(56, 217, 245, 0.15);
+}
+
+/* Icons beside input fields */
+.signup-form .input-group-text {
+  background-color: #17243b;
+  border: 1px solid #465a78;
+  color: #e3f2fc;
+}
+
+/* Educational prototype checkbox */
+.signup-form .form-check-label {
+  color: #e3f2fc;
+}
+
+.signup-form .form-check-input {
+  background-color: #ffffff;
+  border: 1px solid #8296b3;
+}
+
+.signup-form .form-check-input:checked {
+  background-color: #20c9e8;
+  border-color: #20c9e8;
+}
+
+/* Login and Back links */
+.signup-form .small-link {
+  color: #38d9f5;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.signup-form .small-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* Create Account button */
+.signup-form .btn-signup {
+  background-color: #0899b8;
+  color: #ffffff;
+}
+
+.signup-form .btn-signup:hover {
+  background-color: #20c9e8;
+  color: #06152c;
+}
+
+/* Keyboard accessibility */
+.signup-form a:focus-visible,
+.signup-form button:focus-visible {
+  outline: 3px solid #38d9f5;
+  outline-offset: 3px;
+}
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container-fluid">
+    <div class="row auth-wrapper">
+
+      <!-- LEFT PANEL -->
+      <div class="col-lg-6 auth-image">
+
+        <div class="shield">
+          <i class="bi bi-shield-lock-fill"></i>
+        </div>
+
+        <div>
+          <h2>Join PhishGuard!</h2>
+          <p>
+            Create an account and start learning
+            how to recognize phishing threats.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- RIGHT PANEL -->
+      <div class="col-lg-6 d-flex align-items-center justify-content-center py-5">
+
+        <div class="signup-form">
+
+          <a href="welcome.html" class="brand">
+            <i class="bi bi-shield-lock-fill"></i>
+            PhishGuard
+          </a>
+
+          <h3 class="mt-4">Create an Account</h3>
+
+          <p class="subtitle mb-4">
+            Fill in your details to get started.
+          </p>
+
+          <form id="signupForm">
+
+            <div class="mb-3">
+              <label for="fullname" class="form-label">
+                Full Name
+              </label>
+
+              <input
+                type="text"
+                id="fullname"
+                class="form-control"
+                placeholder="Enter your full name"
+                autocomplete="name"
+                required>
+            </div>
+
+            <div class="mb-3">
+              <label for="email" class="form-label">
+                Email Address
+              </label>
+
+              <div class="input-group">
+                <span class="input-group-text">
+                  <i class="bi bi-envelope"></i>
+                </span>
+
+                <input
+                  type="email"
+                  id="email"
+                  class="form-control"
+                  placeholder="name@example.com"
+                  autocomplete="email"
+                  required>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="password" class="form-label">
+                Password
+              </label>
+
+              <div class="input-group">
+                <span class="input-group-text">
+                  <i class="bi bi-lock"></i>
+                </span>
+
+                <input
+                  type="password"
+                  id="password"
+                  class="form-control"
+                  placeholder="Create a password"
+                  autocomplete="new-password"
+                  minlength="8"
+                  required>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="confirmPassword" class="form-label">
+                Confirm Password
+              </label>
+
+              <div class="input-group">
+                <span class="input-group-text">
+                  <i class="bi bi-lock-fill"></i>
+                </span>
+
+                <input
+                  type="password"
+                  id="confirmPassword"
+                  class="form-control"
+                  placeholder="Confirm your password"
+                  autocomplete="new-password"
+                  minlength="8"
+                  required>
+              </div>
+            </div>
+
+            <div class="form-check mb-4">
+              <input
+                type="checkbox"
+                id="terms"
+                class="form-check-input"
+                required>
+
+              <label for="terms" class="form-check-label">
+                I understand that PhishGuard is an educational prototype.
+              </label>
+            </div>
+
+            <button type="submit" class="btn-signup">
+              Create Account
+            </button>
+
+          </form>
+
+          <p class="subtitle text-center mt-4">
+            Already have an account?
+            <a href="login.html" class="small-link">
+              Login
+            </a>
+          </p>
+
+          <p class="text-center mt-3">
+            <a href="welcome.html" class="small-link">
+              Back to Welcome Page
+            </a>
+          </p>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script type="module" src="../assets/js/signup.js"></script>
+
+</body>
+</html>

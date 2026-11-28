@@ -1,0 +1,632 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+  <title>PhishGuard | Dashboard</title>
+
+  <link rel="icon" href="../assets/images/favicon.svg">
+  <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/css/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    html {
+      visibility: hidden;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #0b1120;
+      color: #f1f5ff;
+      font-family: Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      background: #10243b;
+      min-height: 100vh;
+      padding: 25px 15px;
+    }
+
+    .brand {
+      color: #38d9f5;
+      font-size: 24px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      color: white;
+    }
+
+    .sidebar .nav-link {
+      color: #cbd5e1;
+      padding: 13px 15px;
+      border-radius: 9px;
+      margin-bottom: 7px;
+    }
+
+    .sidebar .nav-link:hover,
+    .sidebar .nav-link.active {
+      background: #174b68;
+      color: white;
+    }
+
+    /* TOPBAR */
+    .topbar {
+      background: #10243b;
+      padding: 20px 25px;
+      border-bottom: 1px solid #253c55;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid #38d9f5;
+      color: #38d9f5;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .mobile-menu-btn:hover {
+      background: #174b68;
+      color: white;
+    }
+
+    /* MAIN CONTENT */
+    .main-content {
+      padding: 35px;
+    }
+
+    .welcome-title {
+      color: white;
+      font-weight: bold;
+    }
+
+    .subtitle {
+      color: #cbd5e1;
+    }
+
+    /* SECURITY TOOL CARDS */
+    .tool-card {
+      background: #17243b;
+      border: 1px solid #2d405c;
+      border-radius: 15px;
+      padding: 28px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      transition: 0.2s;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-4px);
+      border-color: #38d9f5;
+    }
+
+    .tool-icon {
+      font-size: 45px;
+      color: #38d9f5;
+      margin-bottom: 20px;
+    }
+
+    .tool-card h4 {
+      color: white;
+      font-weight: bold;
+    }
+
+    .tool-card p {
+      color: #cbd5e1;
+      flex-grow: 1;
+    }
+
+    .btn-brand {
+      background: #0899b8;
+      border: none;
+      color: white;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    .btn-brand:hover {
+      background: #20c9e8;
+      color: #06152c;
+    }
+
+    /* AWARENESS CARD */
+    .info-card {
+      background: #17243b;
+      border: 1px solid #2d405c;
+      border-radius: 15px;
+      padding: 25px;
+    }
+
+    .info-card h4 {
+      color: white;
+    }
+
+    .info-card li {
+      color: #cbd5e1;
+      margin-bottom: 12px;
+    }
+
+    /* LOGOUT */
+    .logout-btn {
+      background: transparent;
+      border: 1px solid #ff6b81;
+      color: #ff9bac;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .logout-btn:hover {
+      background: #c93552;
+      color: white;
+    }
+
+    /* MOBILE RESPONSIVENESS */
+    @media (max-width: 991.98px) {
+
+      .sidebar {
+        display: none;
+        min-height: auto;
+        padding: 15px;
+      }
+
+      .sidebar.mobile-open {
+        display: block;
+      }
+
+      .sidebar .brand {
+        display: none !important;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .topbar {
+        padding: 15px 20px;
+      }
+
+      .main-content {
+        padding: 25px 20px;
+      }
+
+      .welcome-title {
+        font-size: 25px;
+      }
+
+      .tool-card {
+        padding: 22px;
+      }
+
+      .tool-card p {
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 575.98px) {
+
+      .topbar {
+        padding: 14px 16px;
+      }
+
+      .topbar-title {
+        font-size: 16px;
+      }
+
+      .topbar-description {
+        font-size: 12px;
+      }
+
+      .main-content {
+        padding: 22px 16px;
+      }
+
+      .welcome-title {
+        font-size: 23px;
+      }
+
+      .tool-card {
+        padding: 20px;
+      }
+
+      .tool-icon {
+        font-size: 38px;
+      }
+
+      .tool-card h4 {
+        font-size: 20px;
+      }
+
+      .logout-btn {
+        padding: 8px 12px;
+        font-size: 13px;
+      }
+
+      .info-card {
+        padding: 20px;
+      }
+
+      .info-card h4 {
+        font-size: 20px;
+      }
+    }
+
+/* PHISHGUARD DASHBOARD COLOR FIX */
+
+/* Dark topbar: readable white heading */
+.topbar .topbar-title {
+  color: #ffffff;
+}
+
+.topbar .topbar-description {
+  color: #e3f2fc;
+}
+
+/* Main dashboard: white background */
+.main-content {
+  background-color: #ffffff;
+  color: #17243b;
+  min-height: 100vh;
+}
+
+/* Welcome message */
+.main-content .welcome-title {
+  color: #10243b;
+}
+
+/* Description and footer on white background */
+.main-content > .subtitle {
+  color: #40536b;
+}
+
+/* Security Tools heading */
+.main-content > h3 {
+  color: #17243b;
+}
+
+/* Dark cards: readable text */
+.main-content .tool-card {
+  background-color: #17243b;
+}
+
+.main-content .tool-card h4 {
+  color: #ffffff;
+}
+
+.main-content .tool-card p {
+  color: #e3eaf5;
+}
+
+/* Awareness tips card */
+.main-content .info-card {
+  background-color: #17243b;
+}
+
+.main-content .info-card h4 {
+  color: #ffffff;
+}
+
+.main-content .info-card li {
+  color: #e3eaf5;
+}
+
+/* Sidebar */
+.sidebar .brand {
+  color: #38d9f5;
+}
+
+.sidebar .nav-link {
+  color: #e3eaf5;
+}
+
+.sidebar .nav-link.active,
+.sidebar .nav-link:hover {
+  color: #ffffff;
+}
+
+/* Scanner buttons */
+.main-content .btn-brand {
+  background-color: #0899b8;
+  color: #ffffff;
+}
+
+.main-content .btn-brand:hover {
+  background-color: #20c9e8;
+  color: #06152c;
+}
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container-fluid">
+    <div class="row">
+
+      <!-- SIDEBAR -->
+      <aside
+        class="col-lg-3 col-xl-2 sidebar"
+        id="dashboardSidebar">
+
+        <a href="dashboard.html"
+           class="brand d-block mb-5">
+          <i class="bi bi-shield-lock-fill"></i>
+          PhishGuard
+        </a>
+
+        <nav class="nav flex-column"
+             aria-label="Dashboard navigation">
+
+          <a href="dashboard.html"
+             class="nav-link active"
+             aria-current="page">
+            <i class="bi bi-speedometer2 me-2"></i>
+            Dashboard
+          </a>
+
+          <a href="message-scanner.html"
+             class="nav-link">
+            <i class="bi bi-chat-left-text me-2"></i>
+            Message Scanner
+          </a>
+
+          <a href="url-scanner.html"
+             class="nav-link">
+            <i class="bi bi-link-45deg me-2"></i>
+            URL Scanner
+          </a>
+
+          <a href="sender-analysis.html"
+             class="nav-link">
+            <i class="bi bi-person-check me-2"></i>
+            Sender Analysis
+          </a>
+
+          <a href="../index.html"
+             class="nav-link">
+            <i class="bi bi-house me-2"></i>
+            Home
+          </a>
+
+        </nav>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="col-lg-9 col-xl-10 p-0">
+
+        <!-- TOPBAR -->
+        <div class="topbar">
+
+          <div class="d-flex align-items-center gap-3 mb-3 mb-sm-0">
+
+            <!-- MOBILE MENU BUTTON -->
+            <button
+              type="button"
+              class="mobile-menu-btn"
+              id="mobileMenuBtn"
+              aria-label="Toggle navigation menu"
+              aria-controls="dashboardSidebar"
+              aria-expanded="false">
+
+              <i class="bi bi-list"></i>
+            </button>
+
+            <div>
+              <h5 class="mb-1 fw-bold topbar-title">
+                PhishGuard Dashboard
+              </h5>
+
+              <small class="subtitle topbar-description">
+                Your online phishing awareness and detection tools
+              </small>
+            </div>
+
+          </div>
+
+          <!-- LOGOUT -->
+          <div class="mt-3 mt-sm-3">
+            <button
+              type="button"
+              id="logoutBtn"
+              class="logout-btn">
+
+              <i class="bi bi-box-arrow-right me-2"></i>
+              Logout
+
+            </button>
+          </div>
+
+        </div>
+
+        <!-- DASHBOARD CONTENT -->
+        <div class="main-content">
+
+          <!-- WELCOME -->
+          <h2 class="welcome-title" id="userWelcome">
+            Welcome!
+          </h2>
+
+          <p class="subtitle mb-5">
+            Protect yourself online by checking suspicious
+            messages, website links, and sender information.
+          </p>
+
+          <!-- SECURITY TOOLS -->
+          <h3 class="fw-bold mb-4">
+            <i class="bi bi-shield-check me-2"></i>
+            Security Tools
+          </h3>
+
+          <div class="row g-4 mb-5">
+
+            <!-- MESSAGE SCANNER -->
+            <div class="col-md-6 col-xl-4">
+              <div class="tool-card">
+
+                <div class="tool-icon">
+                  <i class="bi bi-chat-left-text-fill"></i>
+                </div>
+
+                <h4>Message Scanner</h4>
+
+                <p>
+                  Analyze suspicious messages and identify
+                  possible phishing warning signs, including
+                  urgent requests and suspicious language.
+                </p>
+
+                <a href="message-scanner.html"
+                   class="btn btn-brand w-100">
+                  Scan Message
+                </a>
+
+              </div>
+            </div>
+
+            <!-- URL SCANNER -->
+            <div class="col-md-6 col-xl-4">
+              <div class="tool-card">
+
+                <div class="tool-icon">
+                  <i class="bi bi-link-45deg"></i>
+                </div>
+
+                <h4>URL Scanner</h4>
+
+                <p>
+                  Examine website links for suspicious
+                  URL patterns and possible phishing
+                  indicators.
+                </p>
+
+                <a href="url-scanner.html"
+                   class="btn btn-brand w-100">
+                  Scan URL
+                </a>
+
+              </div>
+            </div>
+
+            <!-- SENDER ANALYSIS -->
+            <div class="col-md-6 col-xl-4">
+              <div class="tool-card">
+
+                <div class="tool-icon">
+                  <i class="bi bi-person-check-fill"></i>
+                </div>
+
+                <h4>Sender Analysis</h4>
+
+                <p>
+                  Check sender names and email addresses
+                  for possible impersonation and
+                  suspicious sender information.
+                </p>
+
+                <a href="sender-analysis.html"
+                   class="btn btn-brand w-100">
+                  Analyze Sender
+                </a>
+
+              </div>
+            </div>
+
+          </div>
+
+          <!-- AWARENESS TIPS -->
+          <div class="info-card">
+
+            <h4 class="fw-bold mb-4">
+              <i class="bi bi-lightbulb me-2"></i>
+              Phishing Awareness Tips
+            </h4>
+
+            <ul>
+              <li>
+                Avoid clicking suspicious or unfamiliar links.
+              </li>
+
+              <li>
+                Never share passwords or verification codes
+                through unexpected messages.
+              </li>
+
+              <li>
+                Always verify the sender's email address
+                before trusting a message.
+              </li>
+
+              <li>
+                Be careful of messages that create urgency
+                or offer unexpected rewards.
+              </li>
+
+              <li>
+                Remember that PhishGuard identifies possible
+                warning signs and cannot guarantee that a
+                message or link is safe.
+              </li>
+            </ul>
+
+          </div>
+
+          <!-- FOOTER -->
+          <p class="subtitle text-center mt-5">
+            &copy; 2026 PhishGuard.
+            Educational Phishing Detection Prototype.
+          </p>
+
+        </div>
+
+      </main>
+
+    </div>
+  </div>
+
+  <!-- BOOTSTRAP -->
+  <script src="../assets/js/bootstrap.bundle.min.js"></script>
+
+  <!-- MOBILE MENU -->
+  <script>
+    const mobileMenuBtn =
+      document.getElementById("mobileMenuBtn");
+
+    const dashboardSidebar =
+      document.getElementById("dashboardSidebar");
+
+    mobileMenuBtn.addEventListener("click", () => {
+      const isOpen =
+        dashboardSidebar.classList.toggle("mobile-open");
+
+      mobileMenuBtn.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+      );
+    });
+  </script>
+
+  <!-- FIREBASE AUTHENTICATION -->
+  <script
+    type="module"
+    src="../assets/js/dashboard-auth.js">
+  </script>
+
+</body>
+</html>
